@@ -1,0 +1,44 @@
+table DimRegion
+	lineageTag: 0f44b5f1-ea44-41e7-8ae6-a5dab1508e02
+
+	column RegionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 81d80952-0110-4ee3-95bc-d41933637286
+		summarizeBy: sum
+		sourceColumn: RegionID
+
+	column Region
+		dataType: string
+		lineageTag: 575aebe7-d505-46f2-b575-3f3af3b4dc46
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Zone
+		dataType: string
+		lineageTag: 4d0fe27f-0379-48d0-a4b4-3be9cdb0a2f5
+		summarizeBy: none
+		sourceColumn: Zone
+
+	column State
+		dataType: string
+		lineageTag: 57235715-ef26-45e4-89c6-7a5883ee4aea
+		summarizeBy: none
+		sourceColumn: State
+
+	column City
+		dataType: string
+		lineageTag: 258fad76-bf19-45f8-bd8e-97fdcec46aa9
+		summarizeBy: none
+		sourceColumn: City
+
+	partition DimRegion = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:/Users/maya9/OneDrive/Desktop/PROJECTS/Asian_Paints_Dashboard/Dataset/DimRegion.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"RegionID", Int64.Type}, {"Region", type text}, {"Zone", type text}, {"State", type text}, {"City", type text}}, "en-US")
+				in
+					#"Changed Type"
+

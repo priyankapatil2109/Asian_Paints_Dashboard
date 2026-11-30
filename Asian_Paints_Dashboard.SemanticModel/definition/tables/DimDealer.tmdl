@@ -1,0 +1,43 @@
+table DimDealer
+	lineageTag: d379ba67-2b56-4af3-b275-79d3a677286d
+
+	column DealerID
+		dataType: string
+		lineageTag: 08a8923b-107b-47c9-bcf0-690c54634bf5
+		summarizeBy: none
+		sourceColumn: DealerID
+
+	column DealerName
+		dataType: string
+		lineageTag: 57e1f182-fba3-4275-96bd-d73f95e720df
+		summarizeBy: none
+		sourceColumn: DealerName
+
+	column DealerType
+		dataType: string
+		lineageTag: 8ce28160-a79e-4c1c-b21b-72e7b05fd156
+		summarizeBy: none
+		sourceColumn: DealerType
+
+	column City
+		dataType: string
+		lineageTag: 676a771c-425a-49b2-85d3-242afb3b70e2
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 8610fe14-1580-48ac-a853-2c4a0a7c9c8c
+		summarizeBy: none
+		sourceColumn: State
+
+	partition DimDealer = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:/Users/maya9/OneDrive/Desktop/PROJECTS/Asian_Paints_Dashboard/Dataset/DimDealer.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"DealerID", type text}, {"DealerName", type text}, {"DealerType", type text}, {"City", type text}, {"State", type text}}, "en-US")
+				in
+					#"Changed Type"
+

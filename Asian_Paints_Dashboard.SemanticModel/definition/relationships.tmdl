@@ -1,0 +1,56 @@
+relationship a29ed2e9-b7e3-4724-a4b1-c223c12d619d
+	fromColumn: FactSales.DateKey
+	toColumn: DimDate.DateKey
+
+relationship d86409a3-b7d1-4066-a1b2-c34a01c3007c
+	fromColumn: FactSales.ProductID
+	toColumn: DimProduct.ProductID
+
+relationship ebd7b76d-b851-46f4-b1f2-e0a8c97bd333
+	fromColumn: FactSales.DealerID
+	toColumn: DimDealer.DealerID
+
+relationship fee9025a-93ac-4bb0-9b9e-e01717bbcf18
+	fromColumn: FactSales.CustomerID
+	toColumn: DimCustomer.CustomerID
+
+relationship a45d1c12-4a11-4fe0-ab63-b3be46b5991b
+	fromColumn: FactSales.RegionID
+	toColumn: DimRegion.RegionID
+
+relationship 4e18cd9c-600b-4617-b601-29693963c12a
+	fromColumn: FactTargets.DateKey
+	toColumn: DimDate.DateKey
+
+relationship e2cf02f9-71ed-41ca-bb21-671a3ca66745
+	fromColumn: FactTargets.ProductID
+	toColumn: DimProduct.ProductID
+
+relationship fbc81c67-be30-42d1-a9d8-cf5bd0967c35
+	fromColumn: FactTargets.RegionID
+	toColumn: DimRegion.RegionID
+
+relationship d74cf4ff-7ce9-4667-b194-ebd22a7c54d4
+	fromColumn: FactDealerVisits.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 1328f18b-c5eb-433e-94aa-1d94e14b5f73
+	fromColumn: FactDealerVisits.DealerID
+	toColumn: DimDealer.DealerID
+
+relationship 63cc36e2-26ea-4719-b06a-6a5ee398d133
+	fromColumn: FactInventory.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 3f5ba37f-e7d5-4325-9ca3-33643d01565e
+	fromColumn: FactInventory.ProductID
+	toColumn: DimProduct.ProductID
+
+relationship 4a8fd9a1-32fa-4594-ba9c-1d1572fcbbc2
+	fromColumn: FactInventory.RegionID
+	toColumn: DimRegion.RegionID
+
+relationship c6bd40b7-11c4-4457-b6a2-2c571a57dcce
+	fromColumn: ProductCostMaster.ProductID
+	toColumn: DimProduct.ProductID
+

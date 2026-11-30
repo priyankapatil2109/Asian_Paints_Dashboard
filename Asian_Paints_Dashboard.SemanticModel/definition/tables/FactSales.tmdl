@@ -1,0 +1,213 @@
+table FactSales
+	lineageTag: 06363b3a-66ec-4eed-8d69-7e98b64a3f0f
+
+	measure 'Net Sales Cr' = DIVIDE(SUM(FactSales[NetSales]), 10000000)
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: ad3d1135-a67e-45ee-b465-08106534edcf
+
+	measure 'Gross Sales Cr' = DIVIDE(SUM(FactSales[SalesAmount]), 10000000)
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: 71071697-5c96-4d60-96cc-6e62ca4d0747
+
+	measure 'Discount Cr' = DIVIDE(SUM(FactSales[DiscountAmount]), 10000000)
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: 293f1de4-fbeb-4770-b4b8-dc90c06effb4
+
+	measure 'Profit Cr' = DIVIDE(SUM(FactSales[ProfitAmount]), 10000000)
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: 8b639ca8-8830-41ff-b43f-7bfbc2475368
+
+	measure 'Cost Cr' = DIVIDE(SUM(FactSales[CostAmount]), 10000000)
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: ea120034-83e7-4135-871e-c1a7409b41bc
+
+	measure 'Profit Margin %' = DIVIDE([Profit Cr], [Net Sales Cr])
+		formatString: 0.0%
+		lineageTag: 77984a11-efe5-4099-b40b-f10ea1218574
+
+	measure Orders = DISTINCTCOUNT(FactSales[InvoiceID])
+		formatString: #,##0
+		lineageTag: 50766623-66a1-438c-9c31-132273f0612f
+
+	measure 'Units Sold' = SUM(FactSales[Quantity])
+		formatString: #,##0
+		lineageTag: d42b730c-4c41-43ee-abc8-62593f688508
+
+	measure Customers = DISTINCTCOUNT(FactSales[CustomerID])
+		formatString: #,##0
+		lineageTag: bf06f967-a82a-4e29-8e45-17e6f73606a4
+
+	measure Dealers = DISTINCTCOUNT(FactSales[DealerID])
+		formatString: #,##0
+		lineageTag: 3bad85a2-f2ce-41bc-8d7b-fa298837dfa4
+
+	measure 'Revenue per Dealer ₹' = DIVIDE(SUM(FactSales[NetSales]), DISTINCTCOUNT(FactSales[DealerID]))
+		formatString: ₹#,##0
+		lineageTag: 9ac31a4b-d513-4f5c-b805-d21e3a799f31
+
+	measure 'Revenue per Order ₹' = DIVIDE(SUM(FactSales[NetSales]), DISTINCTCOUNT(FactSales[InvoiceID]))
+		formatString: ₹#,##0
+		lineageTag: af1c8608-4edd-4408-894e-6f2e28fcc285
+
+	measure 'Revenue Target Cr' = DIVIDE(SUM(FactTargets[RevenueTarget]), 10000000)
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: f7f0e221-714d-4634-81cf-91a26d64d9ff
+
+	measure 'Profit Target Cr' = DIVIDE(SUM(FactTargets[ProfitTarget]), 10000000)
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: 7e3bf20a-52d7-452d-94b9-c86769ecb0e0
+
+	measure 'Target Achievement %' = DIVIDE([Net Sales Cr], [Revenue Target Cr])
+		formatString: 0.0%
+		lineageTag: f5a8d135-6392-4570-aec7-59aa21a50f4a
+
+	measure 'Profit Target Achievement %' = DIVIDE([Profit Cr], [Profit Target Cr])
+		formatString: 0.0%
+		lineageTag: 8b729946-8afe-4d5e-a815-45ce24abbddb
+
+	measure 'Net Sales PY Cr' = CALCULATE([Net Sales Cr], DATEADD(DimDate[Date], -1, YEAR))
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: e645511d-8632-4578-a15c-e9549a4d85fc
+
+	measure 'Profit PY Cr' = CALCULATE([Profit Cr], DATEADD(DimDate[Date], -1, YEAR))
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: e56e3d54-3ca2-47da-9ac8-ca6bd2b006ca
+
+	measure 'Revenue Growth YoY %' = VAR CurrentValue = [Net Sales Cr] VAR PriorValue = [Net Sales PY Cr] RETURN DIVIDE(CurrentValue - PriorValue, PriorValue)
+		formatString: 0.0%
+		lineageTag: 4131f48b-adef-4327-9571-db06e43e3dc7
+
+	measure 'Profit Growth YoY %' = VAR CurrentValue = [Profit Cr] VAR PriorValue = [Profit PY Cr] RETURN DIVIDE(CurrentValue - PriorValue, PriorValue)
+		formatString: 0.0%
+		lineageTag: 87a29bf1-8027-444a-9970-65353992ff16
+
+	measure 'Avg Closing Stock Units' = AVERAGE(FactInventory[ClosingStock])
+		formatString: #,##0
+		lineageTag: fccad741-7ae2-4695-bac0-f11437d7a017
+
+	measure 'Opening Stock Units' = SUM(FactInventory[OpeningStock])
+		formatString: #,##0
+		lineageTag: 9499aea9-8c89-42c3-9d00-a5399833487d
+
+	measure 'Dealer Visits' = COUNTROWS(FactDealerVisits)
+		formatString: #,##0
+		lineageTag: 5f040a39-81d9-4f7b-8140-836e8df15958
+
+	measure 'Visit Revenue Cr' = DIVIDE(SUM(FactDealerVisits[RevenueGenerated]), 10000000)
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: 6f35688c-9693-49da-aa29-df2fe59c0f9b
+
+	measure 'Revenue per Visit ₹' = DIVIDE(SUM(FactDealerVisits[RevenueGenerated]), COUNTROWS(FactDealerVisits))
+		formatString: ₹#,##0
+		lineageTag: 9c125197-825c-43b9-810d-037132d9841a
+
+	measure 'Campaign Budget Cr' = DIVIDE(SUM(MarketingCampaigns[Budget]), 10000000)
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: d50dd4bd-9c25-4aeb-9d8c-c6a36833ed6f
+
+	measure 'Campaign Spend Cr' = DIVIDE(SUM(MarketingCampaigns[Spend]), 10000000)
+		formatString: ₹#,##0.0 "Cr"
+		lineageTag: 2b582883-894f-4de0-aec4-efe0df2df048
+
+	measure 'Campaign Budget Utilization %' = DIVIDE(SUM(MarketingCampaigns[Spend]), SUM(MarketingCampaigns[Budget]))
+		formatString: 0.0%
+		lineageTag: dcb70662-94fb-472b-8252-5da989fda1fa
+
+	measure Products = DISTINCTCOUNT(DimProduct[ProductID])
+		formatString: #,##0
+		lineageTag: f3d7aa38-d360-4504-926f-c6af92a0a702
+
+	measure 'Product Cost Master ₹' = SUM(ProductCostMaster[ManufacturingCost]) + SUM(ProductCostMaster[PackagingCost]) + SUM(ProductCostMaster[TransportationCost])
+		formatString: ₹#,##0
+		lineageTag: 529725dd-e3ea-4141-9ac8-6836ac858fa0
+
+	column InvoiceID
+		dataType: string
+		lineageTag: 4a490c50-c9f3-4d82-aef7-d6354b6ad77e
+		summarizeBy: none
+		sourceColumn: InvoiceID
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c324b041-4040-48b8-a40a-4b63b746d2cb
+		summarizeBy: sum
+		sourceColumn: DateKey
+
+	column ProductID
+		dataType: string
+		lineageTag: 9043807e-4898-4ab9-a416-ff75f8f40a57
+		summarizeBy: none
+		sourceColumn: ProductID
+
+	column DealerID
+		dataType: string
+		lineageTag: 5a234c43-51aa-4a51-9167-c213b6d6f651
+		summarizeBy: none
+		sourceColumn: DealerID
+
+	column CustomerID
+		dataType: string
+		lineageTag: a610c549-bf08-4724-bb3e-ee2cf5a20fd2
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column RegionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 19d5e5b3-a164-4558-8c97-1d7b3f99ab87
+		summarizeBy: sum
+		sourceColumn: RegionID
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 863cde93-40b8-446f-a46d-f71bf26cffd1
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column SalesAmount
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: aab20b23-e584-4150-b18f-fa9d4a1da665
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+	column DiscountAmount
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 710bd19c-e893-49f4-9beb-1c5a25dac625
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+	column NetSales
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4320414f-840b-42b0-92e3-1ff1da55fabf
+		summarizeBy: sum
+		sourceColumn: NetSales
+
+	column CostAmount
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 18dc18b2-7a27-4626-923e-fc0e32c1172d
+		summarizeBy: sum
+		sourceColumn: CostAmount
+
+	column ProfitAmount
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9528f2bd-fe0d-48fa-b87d-46eee57210e4
+		summarizeBy: sum
+		sourceColumn: ProfitAmount
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:/Users/maya9/OneDrive/Desktop/PROJECTS/Asian_Paints_Dashboard/Dataset/FactSales.csv"), [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"InvoiceID", type text}, {"DateKey", Int64.Type}, {"ProductID", type text}, {"DealerID", type text}, {"CustomerID", type text}, {"RegionID", Int64.Type}, {"Quantity", Int64.Type}, {"SalesAmount", type number}, {"DiscountAmount", type number}, {"NetSales", type number}, {"CostAmount", type number}, {"ProfitAmount", type number}}, "en-US")
+				in
+					#"Changed Type"
+

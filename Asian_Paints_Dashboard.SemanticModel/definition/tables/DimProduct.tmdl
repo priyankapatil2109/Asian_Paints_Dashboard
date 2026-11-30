@@ -1,0 +1,37 @@
+table DimProduct
+	lineageTag: 0c7c4e46-292c-4d82-a574-5622c09309fd
+
+	column ProductID
+		dataType: string
+		lineageTag: 0b6fcca4-3d47-40fc-9bc3-532968ac4a04
+		summarizeBy: none
+		sourceColumn: ProductID
+
+	column ProductName
+		dataType: string
+		lineageTag: 8dc1752e-d2ee-4d41-a9f2-321d5a17fc26
+		summarizeBy: none
+		sourceColumn: ProductName
+
+	column Category
+		dataType: string
+		lineageTag: bb3c1c20-1df8-4b3d-8f53-fa60e8bd1428
+		summarizeBy: none
+		sourceColumn: Category
+
+	column SubCategory
+		dataType: string
+		lineageTag: 8ac3a454-762a-465a-95dc-ca3c843ed449
+		summarizeBy: none
+		sourceColumn: SubCategory
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:/Users/maya9/OneDrive/Desktop/PROJECTS/Asian_Paints_Dashboard/Dataset/DimProduct.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"ProductID", type text}, {"ProductName", type text}, {"Category", type text}, {"SubCategory", type text}}, "en-US")
+				in
+					#"Changed Type"
+

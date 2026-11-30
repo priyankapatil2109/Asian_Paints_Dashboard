@@ -1,0 +1,41 @@
+table MarketingCampaigns
+	lineageTag: ed9097af-bcc2-454b-9e19-c7788eec17da
+
+	column CampaignID
+		dataType: string
+		lineageTag: f744b986-44ec-4981-9903-e6a3a40ff656
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+	column CampaignName
+		dataType: string
+		lineageTag: 43675f81-948d-475d-a53e-9e089a6260f8
+		summarizeBy: none
+		sourceColumn: CampaignName
+
+	column Budget
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4cc10035-21d5-4adc-a99f-e3e161b04f73
+		summarizeBy: sum
+		sourceColumn: Budget
+
+	column Spend
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 73c3d9cf-100a-40ba-ad15-305c6cf8c0bb
+		summarizeBy: sum
+		sourceColumn: Spend
+
+	partition MarketingCampaigns = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:/Users/maya9/OneDrive/Desktop/PROJECTS/Asian_Paints_Dashboard/Dataset/MarketingCampaigns.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"CampaignID", type text}, {"CampaignName", type text}, {"Budget", type number}, {"Spend", type number}}, "en-US")
+				in
+					#"Changed Type"
+
+	annotation PBI_ResultType = Table
+

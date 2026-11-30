@@ -1,0 +1,31 @@
+table DimCustomer
+	lineageTag: ea1f976a-b14f-42ff-a17b-5739005fb796
+
+	column CustomerID
+		dataType: string
+		lineageTag: f4b33f21-3542-4d01-8af0-c65d324824d8
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column CustomerName
+		dataType: string
+		lineageTag: b7aa803b-384d-4775-88aa-562bff0f99d6
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+	column CustomerType
+		dataType: string
+		lineageTag: 92e583dd-923d-4d4f-adfb-dc49171ac448
+		summarizeBy: none
+		sourceColumn: CustomerType
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:/Users/maya9/OneDrive/Desktop/PROJECTS/Asian_Paints_Dashboard/Dataset/DimCustomer.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"CustomerID", type text}, {"CustomerName", type text}, {"CustomerType", type text}}, "en-US")
+				in
+					#"Changed Type"
+

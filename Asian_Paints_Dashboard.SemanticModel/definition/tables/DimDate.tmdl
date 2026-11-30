@@ -1,0 +1,86 @@
+table DimDate
+	lineageTag: 2c8a574a-dba2-4b3a-92d1-312d62533d15
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c552521d-7360-4402-b7a8-70e3ebd8f925
+		summarizeBy: sum
+		sourceColumn: DateKey
+
+	column Date
+		dataType: dateTime
+		lineageTag: d93f4b51-690e-42f2-ad47-fed90843d69c
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 21e22ea9-a814-4c51-afa5-ad1edcfd31a1
+		summarizeBy: sum
+		sourceColumn: Year
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 93de7d48-adcb-4c7b-a6d1-ed5281e02343
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b3ed6db-adc2-46bd-a45a-55d98c6d4c78
+		summarizeBy: sum
+		sourceColumn: Month
+
+	column MonthName
+		dataType: string
+		lineageTag: 4e425266-07bb-427f-a27c-5d2ad6d6f78a
+		summarizeBy: none
+		sourceColumn: MonthName
+
+	column MonthYear
+		dataType: string
+		lineageTag: 01e03c40-c05b-48f6-91c9-332b1c0f573e
+		summarizeBy: none
+		sourceColumn: MonthYear
+		sortByColumn: MonthSort
+
+	column MonthSort
+		dataType: int64
+		formatString: 0
+		lineageTag: a2fec022-3ebf-41c6-b1fe-9de0cd42b57b
+		summarizeBy: sum
+		sourceColumn: MonthSort
+
+	column FiscalYear
+		dataType: string
+		lineageTag: 9abf6bb7-af26-4f95-a856-9a1ca57e7b77
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+	column FiscalMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 32952b62-a111-4418-9571-08dc0537dd62
+		summarizeBy: sum
+		sourceColumn: FiscalMonth
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:/Users/maya9/OneDrive/Desktop/PROJECTS/Asian_Paints_Dashboard/Dataset/DimDate.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"DateKey", Int64.Type}, {"Date", type date}, {"Year", Int64.Type}, {"Quarter", Int64.Type}, {"Month", Int64.Type}, {"MonthName", type text}}, "en-US"),
+					#"Added MonthYear" = Table.AddColumn(#"Changed Type", "MonthYear", each Date.ToText([Date], "MMM yy", "en-US"), type text),
+					#"Added MonthSort" = Table.AddColumn(#"Added MonthYear", "MonthSort", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),
+					#"Added FiscalYear" = Table.AddColumn(#"Added MonthSort", "FiscalYear", each let y = Date.Year([Date]), m = Date.Month([Date]), startYear = if m >= 4 then y else y - 1, endYear = if m >= 4 then y + 1 else y in "FY " & Text.From(startYear) & "-" & Text.End(Text.From(endYear), 2), type text),
+					#"Added FiscalMonth" = Table.AddColumn(#"Added FiscalYear", "FiscalMonth", each if Date.Month([Date]) >= 4 then Date.Month([Date]) - 3 else Date.Month([Date]) + 9, Int64.Type)
+				in
+					#"Added FiscalMonth"
+

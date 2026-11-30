@@ -1,0 +1,8 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../Asian_Paints_Dashboard.SemanticModel"
+    }
+  }
+}

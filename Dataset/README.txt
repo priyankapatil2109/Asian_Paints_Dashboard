@@ -1,0 +1,12 @@
+Exact tables referenced by the model:
+- DimCustomer.csv
+- DimDate.csv
+- DimDealer.csv
+- DimProduct.csv
+- DimRegion.csv
+- FactDealerVisits.csv
+- FactInventory.csv
+- FactSales.csv
+- FactTargets.csv
+- MarketingCampaigns.csv
+- ProductCostMaster.csv

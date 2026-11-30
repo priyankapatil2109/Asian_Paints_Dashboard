@@ -1,0 +1,54 @@
+table FactDealerVisits
+	lineageTag: 6dd6b380-9b36-4fc9-a22b-01bbb04f6c6d
+
+	column VisitID
+		dataType: string
+		lineageTag: 81090582-27a7-4da2-a569-ade55145037a
+		summarizeBy: none
+		sourceColumn: VisitID
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b2e855bd-9531-484e-bd27-848b42bfb5bf
+		summarizeBy: sum
+		sourceColumn: DateKey
+
+	column DealerID
+		dataType: string
+		lineageTag: 1cc4faf7-e3ac-4e6e-b75f-ab13467351f5
+		summarizeBy: none
+		sourceColumn: DealerID
+
+	column SalesRepID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d8823bf-b46f-4cd7-a85b-5ca1100c0423
+		summarizeBy: sum
+		sourceColumn: SalesRepID
+
+	column VisitType
+		dataType: string
+		lineageTag: 926be9a7-c750-41bd-a1ee-9813c619cf03
+		summarizeBy: none
+		sourceColumn: VisitType
+
+	column RevenueGenerated
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 7027f1fe-762a-442b-af8d-6e65b5d99854
+		summarizeBy: sum
+		sourceColumn: RevenueGenerated
+
+	partition FactDealerVisits = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:/Users/maya9/OneDrive/Desktop/PROJECTS/Asian_Paints_Dashboard/Dataset/FactDealerVisits.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"VisitID", type text}, {"DateKey", Int64.Type}, {"DealerID", type text}, {"SalesRepID", Int64.Type}, {"VisitType", type text}, {"RevenueGenerated", type number}}, "en-US")
+				in
+					#"Changed Type"
+
+	annotation PBI_ResultType = Table
+

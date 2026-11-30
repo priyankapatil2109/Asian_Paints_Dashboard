@@ -1,0 +1,55 @@
+table FactInventory
+	lineageTag: a4cb1fbc-714c-4267-b688-03ab49660a6c
+
+	column InventoryID
+		dataType: string
+		lineageTag: 5929cbcb-aedb-464c-8047-bb2bb3c491bf
+		summarizeBy: none
+		sourceColumn: InventoryID
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 60730e34-719c-4f2e-877a-2f7e58f5eb53
+		summarizeBy: sum
+		sourceColumn: DateKey
+
+	column ProductID
+		dataType: string
+		lineageTag: ac33da5b-bdba-476c-b56f-1a9454f21a14
+		summarizeBy: none
+		sourceColumn: ProductID
+
+	column RegionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 31e24c17-ef81-42fc-b23b-ef9493c2deff
+		summarizeBy: sum
+		sourceColumn: RegionID
+
+	column OpeningStock
+		dataType: int64
+		formatString: 0
+		lineageTag: 3131047c-553b-43d8-9ed6-d912288755f4
+		summarizeBy: sum
+		sourceColumn: OpeningStock
+
+	column ClosingStock
+		dataType: int64
+		formatString: 0
+		lineageTag: db237c80-a75f-496d-bec4-69e61de792e2
+		summarizeBy: sum
+		sourceColumn: ClosingStock
+
+	partition FactInventory = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:/Users/maya9/OneDrive/Desktop/PROJECTS/Asian_Paints_Dashboard/Dataset/FactInventory.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"InventoryID", type text}, {"DateKey", Int64.Type}, {"ProductID", type text}, {"RegionID", Int64.Type}, {"OpeningStock", Int64.Type}, {"ClosingStock", Int64.Type}}, "en-US")
+				in
+					#"Changed Type"
+
+	annotation PBI_ResultType = Table
+
